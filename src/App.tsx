@@ -1,17 +1,13 @@
-// src/App.tsx
-import React from "react";
-import ThreeScene from "./components/ThreeScene";
-import ControlPanel from "./components/ControlPanel";
 
-const App: React.FC = () => {
+import { Routes, Route } from "react-router-dom";
+import Home from "./pages/Home";
+import Visualizer from "./pages/Visualizer";
+
+export default function App() {
   return (
-    <div className="w-screen h-screen flex">
-      <ControlPanel />
-      <div className="flex-1 relative">
-        <ThreeScene />
-      </div>
-    </div>
+    <Routes>
+      <Route path="/" element={<Home />} />
+      <Route path="/visualizer" element={<Visualizer />} />
+    </Routes>
   );
-};
-
-export default App;
+}
